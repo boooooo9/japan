@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>東京 6 天 5 夜旅遊行程地圖｜2026/12/10–12/15</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    /* 全局字體與深海冬夜聖誕配色基底 */
+    :root {
+      --bg-deep: #070d19;
+      --bg-card: #0f172a;
+      --bg-card-hover: #16223c;
+      --border-subtle: rgba(148, 163, 184, 0.16);
+      --gold-accent: #f59e0b;
+      --ice-blue: #38bdf8;
+      --xmas-red: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 18%, rgba(245, 158, 11, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 50% 90%, rgba(244, 63, 94, 0.06) 0%, transparent 45%);
+      color: #f1f5f9;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* 隱藏橫向捲軸條但保留滑動功能 */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* 卡片與互動動畫 */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.82);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .stop-card {
+      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      border: 1px solid rgba(148, 163, 184, 0.15);
+    }
+
+    .stop-card:hover {
+      background-color: rgba(30, 41, 59, 0.85);
+      border-color: rgba(245, 158, 11, 0.45);
+      transform: translateY(-2px);
+    }
+
+    .stop-card.active {
+      background: linear-gradient(135deg, rgba(30, 41, 59, 0.98), rgba(15, 23, 42, 0.98));
+      border-color: var(--active-color, #f59e0b);
+      box-shadow: 0 0 0 1px var(--active-color, #f59e0b), 0 12px 28px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    /* SVG 地圖圖釘與路線動畫 */
+    .map-viewport {
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+    }
+    .map-viewport:active {
+      cursor: grabbing;
+    }
+
+    .pin-pulse {
+      animation: pulseRing 2.2s infinite ease-out;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    @keyframes pulseRing {
+      0% {
+        transform: scale(0.85);
+        opacity: 0.9;
+      }
+      70% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+      100% {
+        transform: scale(2.1);
+        opacity: 0;
+      }
+    }
+
+    .route-dash {
+      stroke-dasharray: 8 6;
+      animation: dashFlow 24s linear infinite;
+    }
+
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -280;
+      }
+    }
+
+    /* 列印 / 匯出 PDF 專用樣式 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        font-size: 11pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-only {
+        display: block !important;
+      }
+      .glass-panel, .stop-card {
+        background: #ffffff !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .text-slate-300, .text-slate-400 {
+        color: #334155 !important;
+      }
+      .text-white {
+        color: #0f172a !important;
+      }
+      #printAllContainer {
+        display: block !important;
+      }
+      #interactiveApp {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- 頂部導覽與標題區 -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/80 no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
+      <!-- 第一列：主標題與功能按鈕 -->
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                🎄 冬日聖誕燈飾版
+              </span>
+              <span class="text-xs text-slate-400 font-medium">成田進出・上野 5 晚連泊</span>
+            </div>
+            <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight text-white mt-0.5">
+              東京 6 天 5 夜旅遊行程地圖｜<span class="text-amber-400">2026/12/10–12/15</span>
+            </h1>
+          </div>
+        </div>
+
+        <!-- 功能操作列 -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <button
+            id="toggleTipsBtn"
+            type="button"
+            onclick="toggleGuideTips()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 shadow-sm"
+          >
+            <span id="tipsStar">★</span>
+            <span>導遊建議：<strong id="tipsStatusText">開</strong></span>
+          </button>
+
+          <button
+            type="button"
+            onclick="resetCurrentView()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700 hover:text-white"
+            title="重置地圖縮放與選取狀態"
+          >
+            <svg class="w-3.5 h-3.5 text-sky-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span>重設路線</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="exportPDF()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-rose-500/20 text-rose-200 border border-rose-500/40 hover:bg-rose-500/30"
+          >
+            <svg class="w-3.5 h-3.5 text-rose-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>匯出 PDF</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 第二列：分頁導覽列 -->
+      <nav id="mainTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-2.5 mt-2 border-t border-slate-800/70" aria-label="行程天數切換">
+        <!-- 由 JS 動態渲染分頁按鈕 -->
+      </nav>
+    </div>
+  </header>
+
+  <!-- 主要互動內容區 -->
+  <main id="interactiveApp" class="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 no-print">
+    <!-- 總覽縮放地圖分頁容器 -->
+    <section id="overviewSection" class="space-y-4">
+      <!-- 天數篩選條與地圖控制列 -->
+      <div class="glass-panel rounded-2xl p-3 sm:p-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar" id="overviewFilterBar">
+          <!-- JS 生成篩選膠囊按鈕 -->
+        </div>
+        <div class="flex items-center justify-between md:justify-end gap-2 text-xs text-slate-400">
+          <span class="hidden sm:inline">拖曳平移・滾輪或按鈕縮放・點擊圖釘看詳情</span>
+          <div class="inline-flex items-center rounded-xl bg-slate-900/90 border border-slate-700/80 p-0.5">
+            <button type="button" onclick="zoomOverview(1.25)" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 font-bold text-sm" title="放大">＋</button>
+            <button type="button" onclick="zoomOverview(0.8)" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-200 font-bold text-sm" title="縮小">－</button>
+            <button type="button" onclick="resetOverviewTransform()" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-sky-400 font-medium text-xs" title="重設視角">重置</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 互動地圖畫布與浮動詳細面板 -->
+      <div class="relative glass-panel rounded-2xl overflow-hidden border border-slate-700/70 shadow-2xl">
+        <div id="overviewMapContainer" class="map-viewport relative w-full h-[430px] sm:h-[540px] bg-[#060c18]">
+          <svg id="overviewSvg" class="w-full h-full block" viewBox="0 0 1100 680" preserveAspectRatio="xMidYMid slice">
+            <defs>
+              <radialGradient id="tokyoBayGrad" cx="65%" cy="78%" r="48%">
+                <stop offset="0%" stop-color="#0c4a6e" stop-opacity="0.65" />
+                <stop offset="100%" stop-color="#07192e" stop-opacity="0.92" />
+              </radialGradient>
+              <pattern id="gridPattern" width="44" height="44" patternUnits="userSpaceOnUse">
+                <path d="M 44 0 L 0 0 0 44" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
+              </pattern>
+              <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+            </defs>
+
+            <!-- 可縮放平移群組 -->
+            <g id="overviewViewportGroup" transform="translate(0,0) scale(1)">
+              <!-- 背景網格 -->
+              <rect x="-400" y="-300" width="2000" height="1400" fill="url(#gridPattern)" />
+
+              <!-- 東京灣海域示意 -->
+              <path
+                d="M 520,680 L 535,575 Q 575,540 615,525 Q 660,505 705,490 Q 755,470 815,472 Q 890,480 950,520 L 1100,560 L 1100,680 Z"
+                fill="url(#tokyoBayGrad)"
+                stroke="rgba(56, 189, 248, 0.25)"
+                stroke-width="1.5"
+              />
+              <text x="695" y="595" fill="rgba(125, 211, 252, 0.45)" font-size="15" font-weight="700" letter-spacing="4">東京灣 TOKYO BAY</text>
+
+              <!-- 荒川流域 -->
+              <path
+                d="M 470,15 Q 535,95 595,165 Q 645,235 675,320 Q 695,405 702,492"
+                fill="none"
+                stroke="rgba(56, 189, 248, 0.28)"
+                stroke-width="14"
+                stroke-linecap="round"
+              />
+              <text x="615" y="218" fill="rgba(125, 211, 252, 0.5)" font-size="11" font-weight="600" transform="rotate(52 615 218)">荒川 Arakawa</text>
+
+              <!-- 隅田川流域 -->
+              <path
+                d="M 588,162 Q 598,255 592,335 Q 584,415 586,528"
+                fill="none"
+                stroke="rgba(56, 189, 248, 0.24)"
+                stroke-width="8"
+                stroke-linecap="round"
+              />
+              <text x="574" y="395" fill="rgba(125, 211, 252, 0.45)" font-size="10" font-weight="600" transform="rotate(88 574 395)">隅田川</text>
+
+              <!-- 皇居綠地 -->
+              <ellipse cx="475" cy="395" rx="26" ry="20" fill="rgba(16, 185, 129, 0.14)" stroke="rgba(16, 185, 129, 0.35)" stroke-width="1.2" />
+              <text x="475" y="399" text-anchor="middle" fill="rgba(110, 231, 183, 0.7)" font-size="10" font-weight="600">皇居</text>
+
+              <!-- JR 山手線環狀示意 -->
+              <ellipse
+                cx="472"
+                cy="365"
+                rx="96"
+                ry="118"
+                fill="none"
+                stroke="rgba(163, 230, 53, 0.25)"
+                stroke-width="3"
+                stroke-dasharray="6 5"
+              />
+              <text x="392" y="272" fill="rgba(163, 230, 53, 0.55)" font-size="10" font-weight="600">JR 山手線環狀</text>
+
+              <!-- 成田 Skyliner 走廊線 -->
+              <path
+                d="M 556,282 Q 740,248 995,228"
+                fill="none"
+                stroke="rgba(148, 163, 184, 0.25)"
+                stroke-width="2"
+                stroke-dasharray="4 4"
+              />
+
+              <!-- 動態路線連線層 -->
+              <g id="overviewRoutesLayer"></g>
+
+              <!-- 動態站點圖釘層 -->
+              <g id="overviewPinsLayer"></g>
+            </g>
+          </svg>
+
+          <!-- 左上角圖例提示 -->
+          <div class="absolute top-3 left-3 pointer-events-none flex flex-wrap gap-1.5 max-w-[75%]">
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-amber-500/40 text-[11px] font-semibold text-amber-300 shadow">
+              🏨 住宿基地：上野（5 晚連泊）
+            </span>
+            <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 border border-sky-500/30 text-[11px] text-sky-300 hidden sm:inline-block">
+              ✈️ 成田機場 Skyliner 約 41 分直達
+            </span>
+          </div>
+
+          <!-- 右下角浮動站點詳情卡片（點擊圖釘或下方卡片時彈出） -->
+          <div
+            id="overviewDetailDrawer"
+            class="hidden absolute bottom-3 left-3 right-3 sm:left-auto sm:right-3 sm:w-[390px] glass-panel rounded-2xl p-4 border border-amber-500/40 shadow-2xl transition-all z-20"
+          >
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span id="drawerDayBadge" class="px-2 py-0.5 rounded-md text-[11px] font-bold bg-amber-500/20 text-amber-300">DAY 1</span>
+                  <span id="drawerTime" class="text-xs font-mono text-slate-400">13:00 - 13:50</span>
+                </div>
+                <h3 id="drawerTitle" class="text-base font-bold text-white mt-1">站點名稱</h3>
+              </div>
+              <button
+                type="button"
+                onclick="closeOverviewDrawer()"
+                class="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
+                aria-label="關閉詳情"
+              >
+                ✕
+              </button>
+            </div>
+            <p id="drawerDesc" class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed"></p>
+            <div id="drawerTipBox" class="mt-2.5 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-200 leading-relaxed"></div>
+            <div class="mt-3 flex items-center justify-between gap-2">
+              <a
+                id="drawerMapLink"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 hover:text-sky-300"
+              >
+                <span>開啟 Google 地圖導航</span>
+                <span>↗</span>
+              </a>
+              <button
+                id="drawerGoDayBtn"
+                type="button"
+                class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-500 text-slate-950 hover:bg-amber-400 transition"
+              >
+                查看當日完整路線 →
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 總覽下方：6 天行程亮點速覽與連動卡片 -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span class="w-2 h-5 rounded-full bg-amber-400 inline-block"></span>
+            <span>6 天行程重點一覽（點擊卡片連動地圖標記）</span>
+          </h2>
+          <span id="overviewCountLabel" class="text-xs text-slate-400">顯示全部 6 天重點站點</span>
+        </div>
+        <div id="overviewCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <!-- JS 動態生成每日重點卡片 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 單日詳細行程分頁容器 (D1 ~ D6) -->
+    <section id="dayDetailSection" class="hidden space-y-5">
+      <!-- 當日標題與核心資訊卡 -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-6 border border-slate-700/70">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="dayBadge" class="px-2.5 py-1 rounded-lg text-xs font-extrabold tracking-wide">DAY 1</span>
+              <span id="dayDateText" class="text-sm font-semibold text-slate-300">2026 / 12 / 10（四）</span>
+              <span id="dayAreaTag" class="px-2.5 py-0.5 rounded-full text-xs bg-slate-800 text-slate-300 border border-slate-700">上野・豐洲</span>
+            </div>
+            <h2 id="dayMainTitle" class="text-xl sm:text-2xl font-extrabold text-white mt-2">
+              上野・豐洲東京灣（或谷根千下町漫步）
+            </h2>
+            <p id="daySubtitle" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed">
+              成田 Skyliner 直達上野・雙路線自由切換・阿美橫町晚餐
+            </p>
+          </div>
+
+          <!-- 上一天 / 下一天快速切換 -->
+          <div class="flex items-center gap-2 self-start lg:self-center">
+            <button
+              id="prevDayBtn"
+              type="button"
+              onclick="navigateDay(-1)"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none"
+            >
+              ← 上一天
+            </button>
+            <button
+              id="nextDayBtn"
+              type="button"
+              onclick="navigateDay(1)"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800/90 text-slate-200 border border-slate-700 hover:bg-slate-700 disabled:opacity-40 disabled:pointer-events-none"
+            >
+              下一天 →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 當日專屬 SVG 路線示意圖 -->
+      <div class="glass-panel rounded-2xl p-3 sm:p-5 border border-slate-700/70">
+        <div class="flex items-center justify-between mb-2.5">
+          <h3 class="text-sm sm:text-base font-bold text-white flex items-center gap-2">
+            <span class="text-amber-400">🗺️</span>
+            <span>當日動線與交通轉乘示意圖</span>
+          </h3>
+          <span class="text-[11px] sm:text-xs text-slate-400">點擊節點或下方卡片可同步高亮</span>
+        </div>
+        <div class="w-full overflow-x-auto no-scrollbar rounded-xl bg-[#060c18] border border-slate-800/90 p-2">
+          <svg id="dayRouteSvg" class="w-full min-w-[680px] h-[230px] sm:h-[260px] block" viewBox="0 0 960 250">
+            <!-- JS 動態繪製當日專屬路線圖 -->
+          </svg>
+        </div>
+      </div>
+
+      <!-- 當日行程站點卡片列表 -->
+      <div class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-base sm:text-lg font-bold text-white flex items-center gap-2">
+            <span id="dayListAccentBar" class="w-2 h-5 rounded-full bg-amber-400 inline-block"></span>
+            <span>詳細時間軸與站點攻略</span>
+          </h3>
+          <span id="dayStopCountText" class="text-xs text-slate-400">共 5 個站點</span>
+        </div>
+        <div id="dayStopsContainer" class="grid grid-cols-1 gap-3.5">
+          <!-- JS 動態渲染當日所有站點卡片 -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 專供匯出 PDF / 列印使用的完整 6 天總表 -->
+  <div id="printAllContainer" class="hidden max-w-4xl mx-auto p-6 space-y-6">
+    <div class="border-b-2 border-slate-800 pb-4">
+      <h1 class="text-2xl font-bold">東京 6 天 5 夜旅遊行程手冊｜2026/12/10（四）– 12/15（二）</h1>
+      <p class="text-sm text-slate-600 mt-1">航班：成田國際機場進出（Skyliner 往返）｜住宿：上野飯店 5 晚連泊</p>
+    </div>
+    <div id="printContentBody" class="space-y-6"></div>
+  </div>
+
+  <!-- 頁尾資訊 -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-8 text-center text-xs text-slate-500 border-t border-slate-800/60 mt-8 no-print">
+    <p>東京 6 天 5 夜冬日聖誕燈飾行程地圖（2026/12/10–12/15）｜支援手機觸控與桌機互動</p>
+    <p class="mt-1">特別收錄：足立區光之祭典 2026（元淵江公園）・青之洞窟 SHIBUYA・東京迪士尼樂園聖誕季</p>
+  </footer>
+
+  <script>
+    /**
+     * 完整 6 天 5 夜東京行程資料結構
+     * 包含總覽地圖座標 (x, y)、當日路線圖座標、交通時間、導遊建議與 Google Maps 連結
+     */
+    const ITINERARY_DATA = [
+      {
+        day: 1,
+        shortLabel: "D1 12/10(四)",
+        filterLabel: "D1 上野/豐洲/谷根千",
+        dateText: "2026 / 12 / 10（四）",
+        area: "成田・上野・豐洲東京灣（或谷根千）",
+        color: "#38bdf8", // 冰藍
+        badgeBg: "rgba(56, 189, 248, 0.18)",
+        title: "上野・豐洲東京灣（或谷根千下町漫步）",
+        subtitle: "成田 Skyliner 直達上野・雙路線自由切換（現代海灣藍瓶咖啡 vs 懷舊谷根千）・阿美橫町晚餐",
+        stops: [
+          {
+            id: "d1-1",
+            step: 1,
+            time: "13:00 - 13:50",
+            title: "成田國際機場 → 京成上野站",
+            transport: "京成電鐵 Skyliner 直達（約 41–45 分鐘｜往西約 60 km）",
+            desc: "抵達成田機場入境後，前往 B1 搭乘全車對號座的京成電鐵 Skyliner 直達終點站「京成上野站」，無需轉車即可輕鬆抵達市區。",
+            tip: "事先在線上買好 Skyliner 來回優惠票 QR Code，現場掃碼換票最快；手機同步準備好 Visit Japan Web 通關碼。",
+            tag: "機場快線",
+            mapX: 995,
+            mapY: 228,
+            routeX: 90,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Keisei+Ueno+Station"
+          },
+          {
+            id: "d1-2",
+            step: 2,
+            time: "13:50 - 14:30",
+            title: "上野飯店 Check-in／寄放行李",
+            transport: "京成上野站步行約 5 分鐘",
+            desc: "抵達上野住宿基地辦理入住手續並寄放大件行李箱（通常 15:00 後進房），換上輕便保暖外套準備出發跑第一天行程。",
+            tip: "上野連泊 5 晚最大優勢就是「每天都能輕裝出門、戰利品隨時放回飯店」，出發前先確認隨身攜帶 Suica / PASMO 交通卡。",
+            tag: "住宿基地",
+            mapX: 556,
+            mapY: 282,
+            routeX: 290,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Ueno+Station"
+          },
+          {
+            id: "d1-3",
+            step: 3,
+            time: "15:00 - 17:30",
+            title: "【方案 A 海灣路線】藍瓶咖啡 豐洲公園店 ＆ 東京灣散步",
+            transport: "上野御徒町搭大江戶線至月島轉有樂町線至豐洲站（約 25 分鐘）",
+            desc: "前往面向東京灣與草地公園的玻璃屋「藍瓶咖啡 豐洲公園店（Blue Bottle Coffee Toyosu Park Cafe）」品嚐現沖手沖咖啡，隨後沿著豐洲公園與海濱步道欣賞日落與彩虹大橋燈景。",
+            tip: "推薦路線！下午 15:30–16:30 夕陽斜照海面時段最美，海風較涼建議戴上圍巾；店內限定周邊與鬆餅也非常受歡迎。",
+            tag: "首選海灣・藍瓶咖啡",
+            mapX: 642,
+            mapY: 486,
+            routeX: 520,
+            routeY: 75,
+            mapUrl: "https://maps.app.goo.gl/i81AJNJMtvi5Fgq5A"
+          },
+          {
+            id: "d1-4",
+            step: 4,
+            time: "15:00 - 17:30",
+            title: "【方案 B 下町備案】谷中銀座商圈 ＆ 根津・千駄木散步",
+            transport: "上野步行或搭千代田線至千駄木／JR 至日暮里（約 10 分鐘）",
+            desc: "若班機微幅延誤或想走省力懷舊風，可改走上野北側的「谷根千」地區：在夕陽階梯看貓咪、逛谷中銀座吃現炸肉餅，漫步根津與千駄木文青咖啡小店。",
+            tip: "此為彈性備選方案（與方案 A 二擇一），距離上野極近，隨時可依當天體力與天候自由切換。",
+            tag: "彈性備案・懷舊下町",
+            mapX: 518,
+            mapY: 232,
+            routeX: 520,
+            routeY: 185,
+            mapUrl: "https://maps.google.com/?q=Yanaka+Ginza"
+          },
+          {
+            id: "d1-5",
+            step: 5,
+            time: "18:15 - 20:30",
+            title: "晚餐：上野阿美橫町商圈",
+            transport: "地鐵返回上野御徒町站步行即達",
+            desc: "回到最熟悉的上野主場，在熱鬧的阿美橫町大啖海鮮丼、炭火燒鳥居酒屋或濃郁拉麵，順道探路 OS Drug、松本清與唐吉訶德位置。",
+            tip: "第一晚先逛逛比價即可，重物與大量藥妝留到 Day 6 早上再一次掃貨裝箱最輕鬆！",
+            tag: "美食夜生活",
+            mapX: 552,
+            mapY: 300,
+            routeX: 790,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Ameyoko+Shopping+District"
+          }
+        ]
+      },
+      {
+        day: 2,
+        shortLabel: "D2 12/11(五)",
+        filterLabel: "D2 東京迪士尼樂園",
+        dateText: "2026 / 12 / 11（五）",
+        area: "舞濱・東京迪士尼樂園",
+        color: "#f43f5e", // 聖誕紅
+        badgeBg: "rgba(244, 63, 94, 0.2)",
+        title: "東京迪士尼樂園全日（Tokyo Disneyland）",
+        subtitle: "八丁堀省力轉乘・夢幻聖誕大遊行・城堡光雕煙火・上野宵夜補給",
+        stops: [
+          {
+            id: "d2-1",
+            step: 1,
+            time: "07:10 - 08:00",
+            title: "上野 → 東京迪士尼樂園（舞濱站）",
+            transport: "日比谷線至「八丁堀站」轉 JR 京葉線直達「舞濱站」（約 45 分鐘）",
+            desc: "從上野搭東京 Metro 日比谷線至「八丁堀站」，站內直接轉乘 JR 京葉線直達「舞濱站」，出站步行約 5 分鐘即達東京迪士尼樂園入口。",
+            tip: "千萬別在東京站轉乘京葉線（地下通道要走 15 分鐘以上）！走「八丁堀轉乘」最快最省力，建議 08:00 前抵達安檢排隊。",
+            tag: "神級省力轉乘",
+            mapX: 735,
+            mapY: 468,
+            routeX: 110,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Tokyo+Disneyland"
+          },
+          {
+            id: "d2-2",
+            step: 2,
+            time: "09:00 - 12:30",
+            title: "上午場：搶攻熱門設施 ＆ 世界市集巨大聖誕樹",
+            transport: "園區內步行・東京迪士尼官方 App 操作",
+            desc: "一掃碼入園立刻打開官方 App 抽取 40 週年優先入場卡（PP）或購買 DPA（美女與野獸城堡奇緣、杯麵歡樂之旅），並在世界市集巨大聖誕樹前合影。",
+            tip: "聖誕期間「美女與野獸」排隊常破 120 分鐘，建議直接買 DPA 省下寶貴時間多玩兩項設施。",
+            tag: "聖誕限定拍照",
+            mapX: 755,
+            mapY: 452,
+            routeX: 315,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=World+Bazaar+Tokyo+Disneyland"
+          },
+          {
+            id: "d2-3",
+            step: 3,
+            time: "12:30 - 18:30",
+            title: "午後遊樂設施 ＆ 迪士尼聖誕故事遊行",
+            transport: "園區內步行・遊行路線卡位",
+            desc: "午餐享用迪士尼造型餐點與聖誕限定吉拿棒，下午欣賞換上聖誕盛裝的米奇與好友們帶來的「迪士尼聖誕故事」日間花車大遊行。",
+            tip: "遊行開始前 45 分鐘即可在遊行路線旁鋪野餐墊佔位；舞濱靠東京灣，太陽下山後體感溫度驟降，務必備好暖暖包。",
+            tag: "聖誕花車遊行",
+            mapX: 765,
+            mapY: 478,
+            routeX: 525,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Cinderella+Castle+Tokyo+Disneyland"
+          },
+          {
+            id: "d2-4",
+            step: 4,
+            time: "19:15 - 20:45",
+            title: "電子大遊行～夢之光 ＆ 城堡聖誕煙火秀",
+            transport: "灰姑娘城堡前廣場觀賞",
+            desc: "19:15 欣賞璀璨奪目的夜間電子花車大遊行「夢之光」，20:30 在城堡前仰望浪漫的聖誕主題煙火與夜間燈光秀。",
+            tip: "煙火結束後會出現散場人潮，建議先去世界市集逛商店買完伴手禮，錯開前 20 分鐘電車高峰再回站。",
+            tag: "夜間璀璨壓軸",
+            mapX: 745,
+            mapY: 488,
+            routeX: 715,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Tokyo+Disneyland"
+          },
+          {
+            id: "d2-5",
+            step: 5,
+            time: "21:00 - 22:30",
+            title: "舞濱 → 上野 ＆ 宵夜（鴨 to 蔥／一蘭拉麵）",
+            transport: "JR 京葉線至八丁堀轉日比谷線回上野（約 45 分鐘）",
+            desc: "沿原路線經八丁堀返回上野，宵夜可前往上野高架橋下超人氣的「鴨 to 蔥」拉麵或上野站前「一蘭拉麵」暖胃。",
+            tip: "「鴨 to 蔥」排隊人潮較多且門口食券機主要收現金，出發前先確認錢包有日圓千元鈔。",
+            tag: "深夜拉麵補給",
+            mapX: 556,
+            mapY: 282,
+            routeX: 885,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Ramen+Kamo+to+Negi+Ueno"
+          }
+        ]
+      },
+      {
+        day: 3,
+        shortLabel: "D3 12/12(六)",
+        filterLabel: "D3 荒川/足立光之祭典",
+        dateText: "2026 / 12 / 12（六）",
+        area: "荒川區・北千住・竹之塚（足立區光之祭典）",
+        color: "#f59e0b", // 暖金聖誕燈光色
+        badgeBg: "rgba(245, 158, 11, 0.2)",
+        title: "荒川區・足立區光之祭典 2026 璀璨燈海一日遊",
+        subtitle: "都電荒川線下町懷舊・北千住江戶老街・足立區光之祭典 2026 璀璨主燈秀",
+        stops: [
+          {
+            id: "d3-1",
+            step: 1,
+            time: "09:30 - 11:00",
+            title: "Joyful 三之輪商店街 ＆ 町屋街區",
+            transport: "日比谷線至三之輪站（5 分鐘）→ 都電荒川線至町屋站",
+            desc: "從上野搭日比谷線 2 站抵達「三之輪」，走進充滿昭和人情味的復古拱廊「Joyful 三之輪商店街」，接著搭乘復古單節「都電荒川線（東京櫻花路面電車）」慢速穿梭下町巷弄前往「町屋站」街區散步。",
+            tip: "都電荒川線直接刷 Suica / PASMO 上車即可，坐在車頭看路面電車與汽車並行非常有東京老電影氛圍！",
+            tag: "昭和路面電車",
+            mapX: 562,
+            mapY: 215,
+            routeX: 85,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Joyful+Minowa+Shopping+Street"
+          },
+          {
+            id: "d3-2",
+            step: 2,
+            time: "11:30 - 13:30",
+            title: "北千住午餐 ＆ 千住宿場町通（江戶時代老街）",
+            transport: "町屋搭千代田線僅 1 站至北千住站（約 3 分鐘）",
+            desc: "抵達東京北區交通樞紐「北千住」，在車站周邊享用高 CP 值排隊美食（如厚切牛排蓋飯、濃郁沾麵或古民家咖啡午餐），餐後散步江戶時代日光街道第一宿場「千住宿場町通」傳統建築老街。",
+            tip: "北千住是東京在地人公認的美食寶庫，價格比都心親民許多，午間套餐非常划算。",
+            tag: "江戶宿場老街",
+            mapX: 592,
+            mapY: 162,
+            routeX: 255,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Kita-Senju+Station"
+          },
+          {
+            id: "d3-3",
+            step: 3,
+            time: "13:45 - 14:45",
+            title: "荒川河岸散步（荒川河川敷）",
+            transport: "千住宿場町通步行約 8 分鐘",
+            desc: "從宿場町通往北步行登上堤防，映入眼簾的是極為開闊的荒川河岸綠地與鐵橋風景，在冬日暖陽下悠閒散步拍照。",
+            tip: "這裡也是許多日劇的經典取景河岸，視野遼闊毫無高樓遮擋，非常適合慢步調放空。",
+            tag: "開闊水岸風光",
+            mapX: 608,
+            mapY: 132,
+            routeX: 420,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Arakawa+River+Kita-Senju"
+          },
+          {
+            id: "d3-4",
+            step: 4,
+            time: "15:00 - 16:30",
+            title: "西新井大師（總持寺）傳統寺院參拜",
+            transport: "北千住搭東武晴空塔線至西新井站轉大師線（約 12 分鐘）",
+            desc: "前往關東三大厄除大師之一的千年古剎「西新井大師（總持寺）」參拜祈福，欣賞莊嚴的本堂建築與庭園，別忘了品嚐參道入口現做的熱騰騰名物「草糰子」。",
+            tip: "參道兩旁的「清水屋」與「中田屋」草糰子各有擁護者，配上一杯熱綠茶剛好為傍晚看燈飾暖身。",
+            tag: "千年厄除古剎",
+            mapX: 575,
+            mapY: 86,
+            routeX: 585,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Nishiarai+Daishi"
+          },
+          {
+            id: "d3-5",
+            step: 5,
+            time: "17:00 - 19:15",
+            title: "【重頭戲】竹之塚・元淵江公園「足立區光之祭典 2026」",
+            transport: "西新井搭東武晴空塔線至「竹之塚站」（約 4 分鐘）步行前往",
+            desc: "活動期間 2026/11/28–12/25（17:00–21:00 點燈）！從竹之塚站前廣場一路延伸至元淵江公園的 1.2 公里欅木林蔭燈海大道夢幻展開，公園內更有 8 棵高達 20 公尺的自然樹木聖誕主燈與音樂燈光秀。",
+            tip: "17:00 準時點燈瞬間最震撼！週末（12/12 週六）通常還會有溫暖美食攤車與舞台活動，記得多穿保暖衣物。",
+            tag: "★ 2026 期間限定燈會",
+            mapX: 615,
+            mapY: 42,
+            routeX: 755,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Motofuchie+Park"
+          },
+          {
+            id: "d3-6",
+            step: 6,
+            time: "19:45 - 21:45",
+            title: "北千住居酒屋晚餐 → 返回上野",
+            transport: "東武晴空塔線回北千住（8 分鐘）→ 日比谷線回上野（10 分鐘）",
+            desc: "賞完燈海搭車回到熱鬧非凡的北千住站西口「飲み屋横丁（飲兵衛橫丁）」，在紅燈籠小巷挑選一間道地串燒、關東煮或煮込み居酒屋大快朵頤，餐後搭地鐵僅 10 分鐘輕鬆回上野。",
+            tip: "北千住小巷居酒屋氣氛極佳，若不抽菸建議挑選標示「全席禁煙」的店家用餐更舒適。",
+            tag: "紅燈籠居酒屋街",
+            mapX: 592,
+            mapY: 162,
+            routeX: 905,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Kita-Senju+Drinking+Alley"
+          }
+        ]
+      },
+      {
+        day: 4,
+        shortLabel: "D4 12/13(日)",
+        filterLabel: "D4 世田谷/澀谷青之洞窟",
+        dateText: "2026 / 12 / 13（日）",
+        area: "豪德寺・下北澤・中目黑・代官山・澀谷（＆新宿）",
+        color: "#60a5fa", // 青之洞窟冰藍寶石色
+        badgeBg: "rgba(96, 165, 250, 0.2)",
+        title: "世田谷・目黑・代官山・澀谷青之洞窟（＆新宿延伸）",
+        subtitle: "豪德寺萬千招財貓・下北澤古著黑膠・中目黑代官山文青漫步・澀谷青之洞窟藍海點燈",
+        stops: [
+          {
+            id: "d4-1",
+            step: 1,
+            time: "09:15 - 11:00",
+            title: "上野 → 豪德寺（招財貓發源地）",
+            transport: "銀座線至表參道轉千代田線／小田急線至「豪德寺站」（約 45 分鐘）",
+            desc: "前往世田谷區靜謐的「豪德寺」，參拜三重塔與擺滿上千隻大小白色舉右手招財貓的招福殿奉納所，畫面超級療癒壯觀。",
+            tip: "若想親自請一隻招財貓回家，寺務所販售時間通常從上午開始，熱門尺寸（如 3 號、5 號）中午前較容易售完。",
+            tag: "萬千招財貓聖地",
+            mapX: 215,
+            mapY: 435,
+            routeX: 80,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Gotokuji+Temple"
+          },
+          {
+            id: "d4-2",
+            step: 2,
+            time: "11:15 - 13:30",
+            title: "下北澤（古著、黑膠、咖啡 ＆ 湯咖哩午餐）",
+            transport: "豪德寺搭小田急線僅 3 分鐘即達「下北澤站」",
+            desc: "走進東京次文化聖地「下北澤」，穿梭南口商店街與鐵道高架改建的文創園區「reload」「BONUS TRACK」，挖寶古著店、黑膠唱片行與獨立咖啡廳，午餐享用暖心北海道湯咖哩。",
+            tip: "週日下午下北澤街頭常有獨立樂團與市集活動，建議穿好走的鞋盡情穿梭巷弄。",
+            tag: "古著黑膠聖地",
+            mapX: 265,
+            mapY: 405,
+            routeX: 250,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Shimokitazawa+Station"
+          },
+          {
+            id: "d4-3",
+            step: 3,
+            time: "13:45 - 15:15",
+            title: "中目黑 ＆ 目黑川散步",
+            transport: "下北澤搭京王井之頭線至澀谷轉東急東橫線至「中目黑站」（約 15 分鐘）",
+            desc: "沿著優雅的目黑川兩岸散步，逛遍高架橋下設計選物店、甜點專賣店，並可沿河岸散步至日本唯一一間「星巴克臻選東京烘焙工坊（Starbucks Reserve Roastery）」。",
+            tip: "星巴克臻選工坊假日午後需先在門口抽整理券，建議一到中目黑先抽券再去逛周邊小店。",
+            tag: "河岸咖啡選物",
+            mapX: 342,
+            mapY: 458,
+            routeX: 420,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Nakameguro+Station"
+          },
+          {
+            id: "d4-4",
+            step: 4,
+            time: "15:15 - 16:45",
+            title: "代官山文青街區 ＆ 蔦屋書店",
+            transport: "由中目黑步行約 10 分鐘上坡即達代官山",
+            desc: "從中目黑散步至氣質滿分的代官山，造訪被譽為世界最美書店之一的「代官山 T-SITE 蔦屋書店」與林蔭木棧道園區「Log Road 代官山」。",
+            tip: "代官山街道充滿歐風精品與建築美學，傍晚 16:45 左右準備往澀谷移動，剛好接上 17:00 點燈！",
+            tag: "世界最美書店",
+            mapX: 358,
+            mapY: 432,
+            routeX: 590,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Daikanyama+T-Site"
+          },
+          {
+            id: "d4-5",
+            step: 5,
+            time: "17:00 - 20:00",
+            title: "澀谷商圈 ＆「青之洞窟 SHIBUYA」聖誕點燈",
+            transport: "代官山搭東急東橫線 1 站（或步行約 18 分鐘）至澀谷站",
+            desc: "活動期間 12/11–12/27（17:00–22:00 點燈）！從「澀谷公園通」一路延伸至「代代木公園」櫸木並木道，約 60 萬顆深邃寶石藍 LED 燈海與地面反光墊交織出如夢似幻的藍色隧道與聖誕市集。",
+            tip: "藍光在相機鏡頭下容易偏紫，拍攝人像時建議開啟手機夜景模式並對焦臉部，拍出來的藍海層次最夢幻！",
+            tag: "★ 青之洞窟藍海點燈",
+            mapX: 365,
+            mapY: 392,
+            routeX: 755,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Yoyogi+Park+Keyaki+Namiki"
+          },
+          {
+            id: "d4-6",
+            step: 6,
+            time: "20:15 - 22:00",
+            title: "晚餐（澀谷或新宿延伸）→ 返回上野",
+            transport: "澀谷搭銀座線直達上野（或山手線/副都心線 7 分鐘順遊新宿）",
+            desc: "晚上可在澀谷吃燒肉／拉麵，若體力充足也可搭車 7 分鐘延伸至「新宿」吃厚切牛舌、逛夜間百貨與新宿南口聖誕燈飾，最後搭地鐵直達返回上野。",
+            tip: "從澀谷搭東京 Metro 銀座線可「免轉車一線直達上野站」，累了隨時上車睡覺最方便。",
+            tag: "夜間都會延伸",
+            mapX: 356,
+            mapY: 325,
+            routeX: 905,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Shinjuku+Station"
+          }
+        ]
+      },
+      {
+        day: 5,
+        shortLabel: "D5 12/14(一)",
+        filterLabel: "D5 淺草/晴空塔",
+        dateText: "2026 / 12 / 14（一）",
+        area: "淺草下町・隅田川・東京晴空塔",
+        color: "#a78bfa", // 晴空紫羅蘭
+        badgeBg: "rgba(167, 139, 250, 0.2)",
+        title: "淺草下町經典・隅田川水岸・晴空塔展望",
+        subtitle: "淺草寺雷門晨間參拜・仲見世通小吃・隅田川步道橋散步・晴空塔展望與晚餐",
+        stops: [
+          {
+            id: "d5-1",
+            step: 1,
+            time: "09:00 - 11:30",
+            title: "上野 → 淺草寺、雷門、仲見世通",
+            transport: "上野搭東京 Metro 銀座線直達「淺草站」僅 5 分鐘",
+            desc: "從上野搭銀座線僅 3 站即達淺草！趁上午旅行團湧入前拍攝「雷門」巨大紅燈籠、參拜觀音本堂求籤，悠閒逛仲見世通與傳法院通，品嚐現烤人形燒、炸肉餅與濃郁抹茶冰淇淋。",
+            tip: "仲見世通規定「不可邊走邊吃」，買到小吃後記得站在店家旁的指定立食區享用完畢再繼續逛喔！",
+            tag: "經典下町必訪",
+            mapX: 608,
+            mapY: 286,
+            routeX: 110,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Senso-ji+Temple"
+          },
+          {
+            id: "d5-2",
+            step: 2,
+            time: "11:45 - 13:30",
+            title: "淺草百年老店午餐（天婦羅／壽喜燒／鰻魚飯）",
+            transport: "淺草寺周邊步行 3–6 分鐘",
+            desc: "在淺草百年名店林立的街區享用正統江戶味午餐，推薦「大黑家天婦羅」、「淺草今半壽喜燒（午間套餐超值）」或「駒形前川鰻魚飯」。",
+            tip: "淺草今半午間限定壽喜燒便當／套餐數量有限，建議 11:15 左右先去門口排隊最穩妥。",
+            tag: "江戶百年老舖",
+            mapX: 602,
+            mapY: 304,
+            routeX: 315,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Asakusa+Imahan"
+          },
+          {
+            id: "d5-3",
+            step: 3,
+            time: "13:30 - 14:30",
+            title: "隅田川步道橋（Sumida River Walk）＆ 水岸街道散步",
+            transport: "沿隅田川步道橋悠閒步行至晴空塔（約 15–20 分鐘）",
+            desc: "走上橫跨隅田川的專用人行步道橋「Sumida River Walk」，沿途經過時尚高架下水岸商圈「東京 Mizumachi」，一路把晴空塔與隅田川水上巴士美景收進相機。",
+            tip: "這是連接淺草與晴空塔最美的散步捷徑，完全不用繞大路，沿途還有許多文青咖啡座可歇腳。",
+            tag: "絕美水岸步道",
+            mapX: 632,
+            mapY: 292,
+            routeX: 520,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Sumida+River+Walk"
+          },
+          {
+            id: "d5-4",
+            step: 4,
+            time: "14:30 - 18:30",
+            title: "東京晴空塔（Tokyo Skytree）＆ 晴空街道（Solamachi）",
+            transport: "步行直達押上・東京晴空塔",
+            desc: "登上 350m 天望甲板與 450m 天望回廊，從午後街景一路看到金黃夕陽與富士山的剪影，接著在樓下「晴空街道（Solamachi）」大逛限定伴手禮、寶可夢中心與戶外聖誕市集。",
+            tip: "16:00–17:30 是「日景＋夕陽＋夜景」三種景色一次滿足的黃金時段，建議提前線上預訂展望台門票免排隊。",
+            tag: "350m 夕陽全景",
+            mapX: 662,
+            mapY: 282,
+            routeX: 720,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Tokyo+Skytree"
+          },
+          {
+            id: "d5-5",
+            step: 5,
+            time: "18:45 - 21:00",
+            title: "晴空塔高空晚餐（或返回淺草・上野居酒屋）",
+            transport: "晴空塔 30F/31F 景觀餐廳 或 搭淺草線／銀座線回上野",
+            desc: "晚餐可在晴空塔 30F／31F 高空景觀餐廳（如敘敘苑燒肉晴空塔店）邊看東京鐵塔與璀璨夜景邊吃燒肉，或搭車回淺草、上野吃熱騰騰關東煮與串燒，回飯店整理打包。",
+            tip: "若想吃敘敘苑晴空塔店，務必提前一個月在官網預約窗邊席次；今晚睡前把大件戰利品先裝進行李箱！",
+            tag: "高空夜景晚餐",
+            mapX: 556,
+            mapY: 282,
+            routeX: 890,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Tokyo+Solamachi"
+          }
+        ]
+      },
+      {
+        day: 6,
+        shortLabel: "D6 12/15(二)",
+        filterLabel: "D6 上野採買/返台",
+        dateText: "2026 / 12 / 15（二）",
+        area: "上野主場最後採買・成田機場返台",
+        color: "#34d399", // 翡翠綠
+        badgeBg: "rgba(52, 211, 153, 0.2)",
+        title: "上野阿美橫丁採買 → Skyliner → 成田機場返台",
+        subtitle: "飯店 500m 主場最後採買・裝箱輕鬆搭車・滿載回憶回家",
+        stops: [
+          {
+            id: "d6-1",
+            step: 1,
+            time: "09:30 - 10:00",
+            title: "上野飯店辦理退房 ＆ 寄放行李",
+            transport: "上野住宿基地櫃檯",
+            desc: "整理好隨身登機包與戰利品購物袋，10:00 前辦理退房手續並將大件行李箱寄放飯店櫃檯，空手出發做最後採買衝刺。",
+            tip: "出發前確認護照、手機、行動電源與 Skyliner 車票都在隨身背包裡。",
+            tag: "輕鬆退房",
+            mapX: 556,
+            mapY: 282,
+            routeX: 110,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Ueno+Station"
+          },
+          {
+            id: "d6-2",
+            step: 2,
+            time: "10:00 - 12:30",
+            title: "阿美橫丁／多慶屋／OS Drug／mont-bell 最後衝刺",
+            transport: "飯店周邊步行 3–7 分鐘生活圈",
+            desc: "把握最後兩個半小時，在上野主場橫掃藥妝（OS Drug 現金最便宜、松本清可免稅）、多慶屋零食伴手禮、二木的菓子以及御徒町 mont-bell 戶外機能服飾，順吃早午餐。",
+            tip: "日本免稅品「消耗品（藥妝、零食）」會封入專用透明防拆袋，回國前絕對不可拆封，且液體類需放進托運行李箱！",
+            tag: "藥妝零食掃貨",
+            mapX: 552,
+            mapY: 305,
+            routeX: 315,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Takeya+Okachimachi"
+          },
+          {
+            id: "d6-3",
+            step: 3,
+            time: "12:30 - 13:15",
+            title: "回飯店領取行李 ＆ 打包裝箱",
+            transport: "步行約 5 分鐘至京成上野站",
+            desc: "回到飯店大廳將剛買好的戰利品妥善塞入行李箱，確認單件托運行李未超重，從容步行 5 分鐘前往「京成上野站」。",
+            tip: "建議隨身攜帶一個輕便手提行李秤，飯店大廳就能先量好重量，避免到機場櫃檯現場開箱重整。",
+            tag: "裝箱確認",
+            mapX: 556,
+            mapY: 282,
+            routeX: 520,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Keisei+Ueno+Station"
+          },
+          {
+            id: "d6-4",
+            step: 4,
+            time: "13:20 - 14:10",
+            title: "京成上野站 → 成田國際機場",
+            transport: "京成電鐵 Skyliner 直達（約 41–45 分鐘｜往東約 60 km）",
+            desc: "搭乘全車指定席的 Skyliner 直達車前往成田機場（第 1 航廈或第 2・3 航廈站，依航空公司航廈下車），車程平穩舒適。",
+            tip: "建議最晚於班機起飛前 2.5 至 3 小時抵達機場，預留充足時間辦理托運與出境安檢。",
+            tag: "Skyliner 返程",
+            mapX: 785,
+            mapY: 252,
+            routeX: 720,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Narita+International+Airport"
+          },
+          {
+            id: "d6-5",
+            step: 5,
+            time: "14:10 - 返台",
+            title: "成田機場報到、免稅店最後補貨 ＆ 搭機返台",
+            transport: "成田國際機場出境免稅區",
+            desc: "完成行李托運與出境審查後，在免稅店補齊東京芭娜娜、NY 起司奶油脆餅、白色戀人與日本清酒，帶著滿滿幸福回憶搭機返台！",
+            tip: "出境後的免稅伴手禮不計入托運重量（留意手提行李件數規範即可），是買禮盒的最佳時機。",
+            tag: "平安滿載歸國",
+            mapX: 995,
+            mapY: 228,
+            routeX: 890,
+            routeY: 125,
+            mapUrl: "https://maps.google.com/?q=Narita+International+Airport"
+          }
+        ]
+      }
+    ];
+
+    // 全局狀態管理
+    let currentTab = "overview"; // 'overview' | 1 | 2 | 3 | 4 | 5 | 6
+    let overviewFilterDay = "all"; // 'all' | 1..6
+    let showTips = true;
+    let activeStopId = null;
+
+    // 總覽地圖縮放平移狀態
+    let mapState = {
+      scale: 1,
+      tx: 0,
+      ty: 0,
+      isDragging: false,
+      startX: 0,
+      startY: 0,
+      moved: false
+    };
+
+    // 初始化頁面
+    window.addEventListener("DOMContentLoaded", () => {
+      renderNavTabs();
+      renderOverviewFilterBar();
+      renderOverviewMap();
+      renderOverviewCards();
+      setupOverviewPanZoom();
+      buildPrintVersion();
+    });
+
+    /**
+     * 渲染頂部分頁切換列
+     */
+    function renderNavTabs() {
+      const nav = document.getElementById("mainTabs");
+      const tabs = [
+        { id: "overview", label: "🗺️ 總覽縮放地圖", color: "#f59e0b" },
+        ...ITINERARY_DATA.map((d) => ({
+          id: d.day,
+          label: d.shortLabel,
+          color: d.color
+        }))
+      ];
+
+      nav.innerHTML = tabs
+        .map((t) => {
+          const isActive = currentTab === t.id;
+          return `
+            <button
+              type="button"
+              onclick="switchTab(${typeof t.id === "string" ? `'${t.id}'` : t.id})"
+              class="shrink-0 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all border ${
+                isActive
+                  ? "bg-slate-800 text-white shadow-md"
+                  : "bg-slate-900/50 text-slate-400 border-transparent hover:text-slate-200 hover:bg-slate-800/60"
+              }"
+              style="${isActive ? `border-color: ${t.color}; box-shadow: 0 0 14px -4px ${t.color};` : ""}"
+            >
+              ${t.label}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    /**
+     * 切換主分頁（總覽 vs 單日 D1~D6）
+     */
+    function switchTab(tabId) {
+      currentTab = tabId;
+      activeStopId = null;
+      renderNavTabs();
+
+      const overviewSec = document.getElementById("overviewSection");
+      const daySec = document.getElementById("dayDetailSection");
+
+      if (tabId === "overview") {
+        overviewSec.classList.remove("hidden");
+        daySec.classList.add("hidden");
+        renderOverviewMap();
+        renderOverviewCards();
+      } else {
+        overviewSec.classList.add("hidden");
+        daySec.classList.remove("hidden");
+        renderDayDetail(tabId);
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    /**
+     * 切換導遊建議顯示/隱藏
+     */
+    function toggleGuideTips() {
+      showTips = !showTips;
+      const statusText = document.getElementById("tipsStatusText");
+      const btn = document.getElementById("toggleTipsBtn");
+      statusText.textContent = showTips ? "開" : "關";
+
+      if (showTips) {
+        btn.className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-amber-500/20 text-amber-300 border border-amber-400/50 hover:bg-amber-500/30 shadow-sm";
+      } else {
+        btn.className =
+          "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-medium transition-all bg-slate-800/90 text-slate-400 border border-slate-700 hover:bg-slate-700";
+      }
+
+      if (currentTab === "overview") {
+        renderOverviewCards();
+        if (activeStopId) {
+          const found = findStopById(activeStopId);
+          if (found) openOverviewDrawer(found.dayObj, found.stop);
+        }
+      } else {
+        renderDayDetail(currentTab);
+      }
+    }
+
+    /**
+     * 重設目前畫面（重置縮放與取消高亮）
+     */
+    function resetCurrentView() {
+      activeStopId = null;
+      if (currentTab === "overview") {
+        overviewFilterDay = "all";
+        resetOverviewTransform();
+        closeOverviewDrawer();
+        renderOverviewFilterBar();
+        renderOverviewMap();
+        renderOverviewCards();
+      } else {
+        renderDayDetail(currentTab);
+      }
+    }
+
+    /**
+     * 匯出 PDF（列印完整 6 天行程手冊）
+     */
+    function exportPDF() {
+      window.print();
+    }
+
+    /**
+     * 總覽頁：渲染天數篩選膠囊按鈕
+     */
+    function renderOverviewFilterBar() {
+      const bar = document.getElementById("overviewFilterBar");
+      const items = [
+        { id: "all", label: "全部 6 天路線", color: "#f59e0b" },
+        ...ITINERARY_DATA.map((d) => ({
+          id: d.day,
+          label: d.filterLabel,
+          color: d.color
+        }))
+      ];
+
+      bar.innerHTML = items
+        .map((item) => {
+          const active = overviewFilterDay === item.id;
+          return `
+            <button
+              type="button"
+              onclick="setOverviewFilter(${typeof item.id === "string" ? `'${item.id}'` : item.id})"
+              class="shrink-0 px-3 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                active
+                  ? "text-slate-950 font-bold shadow"
+                  : "bg-slate-900/80 text-slate-300 border-slate-700/80 hover:border-slate-500"
+              }"
+              style="${active ? `background-color: ${item.color}; border-color: ${item.color};` : ""}"
+            >
+              ${item.label}
+            </button>
+          `;
+        })
+        .join("");
+    }
+
+    function setOverviewFilter(dayFilter) {
+      overviewFilterDay = dayFilter;
+      activeStopId = null;
+      closeOverviewDrawer();
+      renderOverviewFilterBar();
+      renderOverviewMap();
+      renderOverviewCards();
+    }
+
+    /**
+     * 總覽頁：繪製互動式東京地圖上的路線與站點圖釘
+     */
+    function renderOverviewMap() {
+      const routesLayer = document.getElementById("overviewRoutesLayer");
+      const pinsLayer = document.getElementById("overviewPinsLayer");
+
+      const targetDays =
+        overviewFilterDay === "all"
+          ? ITINERARY_DATA
+          : ITINERARY_DATA.filter((d) => d.day === overviewFilterDay);
+
+      // 1. 繪製每日路線折線
+      routesLayer.innerHTML = targetDays
+        .map((dayObj) => {
+          const pts = dayObj.stops.map((s) => `${s.mapX},${s.mapY}`).join(" ");
+          const isSingleDay = overviewFilterDay !== "all";
+          return `
+            <polyline
+              points="${pts}"
+              fill="none"
+              stroke="${dayObj.color}"
+              stroke-width="${isSingleDay ? 3.5 : 2.2}"
+              stroke-opacity="${isSingleDay ? 0.85 : 0.45}"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              class="${isSingleDay ? "route-dash" : ""}"
+            />
+          `;
+        })
+        .join("");
+
+      // 2. 蒐集要顯示的站點圖釘（全部模式時避免同一座標重複疊太多，保留關鍵站點；單日模式顯示全部站點）
+      const pinsToRender = [];
+      targetDays.forEach((dayObj) => {
+        dayObj.stops.forEach((stop) => {
+          // 總覽全部模式下，上野基地與成田機場只畫一次代表圖釘，其餘各日特色站點全數顯示
+          if (overviewFilterDay === "all") {
+            const isDuplicateBase =
+              (stop.mapX === 556 && stop.mapY === 282 && stop.id !== "d1-2") ||
+              (stop.mapX === 995 && stop.mapY === 228 && stop.id !== "d1-1");
+            if (isDuplicateBase) return;
+          }
+          pinsToRender.push({ dayObj, stop });
+        });
+      });
+
+      pinsLayer.innerHTML = pinsToRender
+        .map(({ dayObj, stop }) => {
+          const isSelected = activeStopId === stop.id;
+          const isBase = stop.mapX === 556 && stop.mapY === 282;
+          const shortName = stop.title
+            .replace(/【.*?】/g, "")
+            .split("（")[0]
+            .split("→")
+            .pop()
+            .trim()
+            .slice(0, 10);
+
+          const pinColor = isBase && overviewFilterDay === "all" ? "#f59e0b" : dayObj.color;
+          const badgeText = isBase && overviewFilterDay === "all" ? "宿" : `D${dayObj.day}`;
+
+          return `
+            <g
+              class="cursor-pointer group"
+              transform="translate(${stop.mapX}, ${stop.mapY})"
+              onclick="handlePinClick(event, '${stop.id}')"
+            >
+              ${
+                isSelected || isBase
+                  ? `<circle r="15" fill="${pinColor}" fill-opacity="0.35" class="pin-pulse"></circle>`
+                  : ""
+              }
+              <circle
+                r="${isSelected ? 13 : 10.5}"
+                fill="${pinColor}"
+                stroke="#060c18"
+                stroke-width="2.5"
+                filter="${isSelected ? "url(#glowSoft)" : ""}"
+              />
+              <text
+                y="3.5"
+                text-anchor="middle"
+                fill="#060c18"
+                font-size="9"
+                font-weight="900"
+              >${badgeText}</text>
+
+              <!-- 站點名稱標籤 -->
+              <g transform="translate(0, ${isSelected ? -21 : -17})">
+                <rect
+                  x="-46"
+                  y="-12"
+                  width="92"
+                  height="16"
+                  rx="6"
+                  fill="${isSelected ? pinColor : "rgba(7, 13, 25, 0.88)"}"
+                  stroke="${pinColor}"
+                  stroke-width="${isSelected ? 1.5 : 0.8}"
+                />
+                <text
+                  y="-1"
+                  text-anchor="middle"
+                  fill="${isSelected ? "#060c18" : "#f8fafc"}"
+                  font-size="9.5"
+                  font-weight="700"
+                >${shortName}</text>
+              </g>
+            </g>
+          `;
+        })
+        .join("");
+    }
+
+    function handlePinClick(event, stopId) {
+      event.stopPropagation();
+      if (mapState.moved) return;
+      const found = findStopById(stopId);
+      if (!found) return;
+      activeStopId = stopId;
+      renderOverviewMap();
+      renderOverviewCards();
+      openOverviewDrawer(found.dayObj, found.stop);
+    }
+
+    function openOverviewDrawer(dayObj, stop) {
+      const drawer = document.getElementById("overviewDetailDrawer");
+      const badge = document.getElementById("drawerDayBadge");
+      const time = document.getElementById("drawerTime");
+      const title = document.getElementById("drawerTitle");
+      const desc = document.getElementById("drawerDesc");
+      const tipBox = document.getElementById("drawerTipBox");
+      const mapLink = document.getElementById("drawerMapLink");
+      const goBtn = document.getElementById("drawerGoDayBtn");
+
+      badge.textContent = `DAY ${dayObj.day}・站點 ${stop.step}`;
+      badge.style.backgroundColor = dayObj.badgeBg;
+      badge.style.color = dayObj.color;
+      time.textContent = stop.time;
+      title.textContent = stop.title;
+      desc.textContent = stop.desc;
+
+      if (showTips && stop.tip) {
+        tipBox.classList.remove("hidden");
+        tipBox.innerHTML = `<strong>★ 導遊建議：</strong>${stop.tip}`;
+      } else {
+        tipBox.classList.add("hidden");
+      }
+
+      mapLink.href = stop.mapUrl;
+      goBtn.onclick = () => switchTab(dayObj.day);
+      drawer.style.borderColor = dayObj.color;
+      drawer.classList.remove("hidden");
+    }
+
+    function closeOverviewDrawer() {
+      document.getElementById("overviewDetailDrawer").classList.add("hidden");
+    }
+
+    /**
+     * 總覽頁下方：渲染行程亮點摘要卡片
+     */
+    function renderOverviewCards() {
+      const grid = document.getElementById("overviewCardsGrid");
+      const countLabel = document.getElementById("overviewCountLabel");
+
+      const targetDays =
+        overviewFilterDay === "all"
+          ? ITINERARY_DATA
+          : ITINERARY_DATA.filter((d) => d.day === overviewFilterDay);
+
+      if (overviewFilterDay === "all") {
+        countLabel.textContent = "顯示全部 6 天行程摘要（點擊可查看當日路線）";
+        grid.innerHTML = targetDays
+          .map((d) => {
+            const highlights = d.stops
+              .map(
+                (s) => `
+                <button
+                  type="button"
+                  onclick="focusStopOnOverview('${s.id}')"
+                  class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs flex items-center justify-between gap-2 transition ${
+                    activeStopId === s.id
+                      ? "bg-slate-800 text-white font-semibold ring-1 ring-amber-400"
+                      : "hover:bg-slate-800/70 text-slate-300"
+                  }"
+                >
+                  <span class="truncate"><span class="text-slate-500 font-mono mr-1.5">${s.time.split(" - ")[0]}</span>${s.title}</span>
+                  <span class="text-[10px] shrink-0 text-slate-400">定位</span>
+                </button>
+              `
+              )
+              .join("");
+
+            return `
+              <div class="glass-panel rounded-2xl p-4 flex flex-col justify-between border border-slate-800 hover:border-slate-700 transition">
+                <div>
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="px-2.5 py-0.5 rounded-md text-xs font-extrabold" style="background:${d.badgeBg}; color:${d.color};">
+                      DAY ${d.day}
+                    </span>
+                    <span class="text-xs text-slate-400 font-medium">${d.dateText}</span>
+                  </div>
+                  <h3 class="text-base font-bold text-white mt-2 leading-snug">${d.title}</h3>
+                  <p class="text-xs text-slate-400 mt-1 line-clamp-2">${d.subtitle}</p>
+                  <div class="mt-3 pt-2.5 border-t border-slate-800/80 space-y-1">
+                    ${highlights}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onclick="switchTab(${d.day})"
+                  class="mt-3.5 w-full py-2 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1 bg-slate-800/90 hover:bg-slate-700 text-slate-100 border border-slate-700"
+                >
+                  <span>進入 DAY ${d.day} 詳細路線圖</span>
+                  <span>→</span>
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      } else {
+        // 單天篩選時，直接列出該日所有站點卡片
+        const dayObj = targetDays[0];
+        countLabel.textContent = `DAY ${dayObj.day} 共 ${dayObj.stops.length} 個站點（點擊卡片於地圖上高亮）`;
+        grid.innerHTML = dayObj.stops
+          .map((stop) => {
+            const isSelected = activeStopId === stop.id;
+            return `
+              <div
+                onclick="focusStopOnOverview('${stop.id}')"
+                class="stop-card glass-panel rounded-2xl p-4 cursor-pointer ${isSelected ? "active" : ""}"
+                style="--active-color: ${dayObj.color};"
+              >
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 text-xs font-bold" style="color:${dayObj.color};">
+                    <span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-[11px] font-black text-slate-950" style="background:${dayObj.color};">${stop.step}</span>
+                    <span>${stop.time}</span>
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] bg-slate-800 text-slate-300 border border-slate-700">${stop.tag}</span>
+                </div>
+                <h4 class="text-sm sm:text-base font-bold text-white mt-2">${stop.title}</h4>
+                <p class="text-xs text-sky-300/90 mt-1 font-medium">🚃 ${stop.transport}</p>
+                <p class="text-xs text-slate-300 mt-2 leading-relaxed">${stop.desc}</p>
+                ${
+                  showTips && stop.tip
+                    ? `<div class="mt-2.5 p-2 rounded-xl bg-amber-500/10 border border-amber-500/25 text-[11px] text-amber-200"><strong>★ 導遊建議：</strong>${stop.tip}</div>`
+                    : ""
+                }
+              </div>
+            `;
+          })
+          .join("");
+      }
+    }
+
+    function focusStopOnOverview(stopId) {
+      const found = findStopById(stopId);
+      if (!found) return;
+      activeStopId = stopId;
+      renderOverviewMap();
+      renderOverviewCards();
+      openOverviewDrawer(found.dayObj, found.stop);
+
+      // 平滑將該站點置中於視野
+      const targetScale = Math.max(mapState.scale, 1.15);
+      mapState.scale = targetScale;
+      mapState.tx = 550 - found.stop.mapX * targetScale;
+      mapState.ty = 320 - found.stop.mapY * targetScale;
+      applyOverviewTransform();
+    }
+
+    /**
+     * 總覽地圖縮放與拖曳平移設定
+     */
+    function setupOverviewPanZoom() {
+      const container = document.getElementById("overviewMapContainer");
+
+      container.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.12 : 0.88;
+        zoomOverview(factor);
+      }, { passive: false });
+
+      container.addEventListener("pointerdown", (e) => {
+        if (e.target.closest("button") || e.target.closest("a") || e.target.closest("#overviewDetailDrawer")) return;
+        mapState.isDragging = true;
+        mapState.moved = false;
+        mapState.startX = e.clientX - mapState.tx;
+        mapState.startY = e.clientY - mapState.ty;
+      });
+
+      window.addEventListener("pointermove", (e) => {
+        if (!mapState.isDragging) return;
+        const dx = e.clientX - mapState.startX;
+        const dy = e.clientY - mapState.startY;
+        if (Math.abs(dx - mapState.tx) > 4 || Math.abs(dy - mapState.ty) > 4) {
+          mapState.moved = true;
+        }
+        mapState.tx = dx;
+        mapState.ty = dy;
+        applyOverviewTransform();
+      });
+
+      window.addEventListener("pointerup", () => {
+        mapState.isDragging = false;
+        setTimeout(() => {
+          mapState.moved = false;
+        }, 50);
+      });
+    }
+
+    function zoomOverview(factor) {
+      const nextScale = Math.min(2.6, Math.max(0.65, mapState.scale * factor));
+      const ratio = nextScale / mapState.scale;
+      mapState.tx = 550 - (550 - mapState.tx) * ratio;
+      mapState.ty = 340 - (340 - mapState.ty) * ratio;
+      mapState.scale = nextScale;
+      applyOverviewTransform();
+    }
+
+    function resetOverviewTransform() {
+      mapState.scale = 1;
+      mapState.tx = 0;
+      mapState.ty = 0;
+      applyOverviewTransform();
+    }
+
+    function applyOverviewTransform() {
+      const group = document.getElementById("overviewViewportGroup");
+      if (group) {
+        group.setAttribute(
+          "transform",
+          `translate(${mapState.tx.toFixed(1)}, ${mapState.ty.toFixed(1)}) scale(${mapState.scale.toFixed(3)})`
+        );
+      }
+    }
+
+    /**
+     * 單日詳細行程頁：渲染標題、SVG 專屬路線圖與站點卡片
+     */
+    function renderDayDetail(dayNum) {
+      const dayObj = ITINERARY_DATA.find((d) => d.day === dayNum);
+      if (!dayObj) return;
+
+      const badge = document.getElementById("dayBadge");
+      badge.textContent = `DAY ${dayObj.day}`;
+      badge.style.backgroundColor = dayObj.badgeBg;
+      badge.style.color = dayObj.color;
+
+      document.getElementById("dayDateText").textContent = dayObj.dateText;
+      document.getElementById("dayAreaTag").textContent = dayObj.area;
+      document.getElementById("dayMainTitle").textContent = dayObj.title;
+      document.getElementById("daySubtitle").textContent = dayObj.subtitle;
+      document.getElementById("dayListAccentBar").style.backgroundColor = dayObj.color;
+      document.getElementById("dayStopCountText").textContent = `共 ${dayObj.stops.length} 個站點`;
+
+      document.getElementById("prevDayBtn").disabled = dayNum <= 1;
+      document.getElementById("nextDayBtn").disabled = dayNum >= 6;
+
+      renderDayRouteSvg(dayObj);
+      renderDayStopCards(dayObj);
+    }
+
+    function navigateDay(delta) {
+      if (typeof currentTab !== "number") return;
+      const target = currentTab + delta;
+      if (target >= 1 && target <= 6) {
+        switchTab(target);
+      }
+    }
+
+    /**
+     * 繪製當日專屬 SVG 路線示意圖（含分岔備案支援如 D1 方案 A / 方案 B）
+     */
+    function renderDayRouteSvg(dayObj) {
+      const svg = document.getElementById("dayRouteSvg");
+      const stops = dayObj.stops;
+
+      // 建立連線（Day 1 特別處理 2 -> 3 與 2 -> 4 的雙路線分支，再匯聚到 5）
+      let linesHtml = "";
+      if (dayObj.day === 1) {
+        const s1 = stops[0], s2 = stops[1], s3 = stops[2], s4 = stops[3], s5 = stops[4];
+        linesHtml = `
+          <line x1="${s1.routeX}" y1="${s1.routeY}" x2="${s2.routeX}" y2="${s2.routeY}" stroke="${dayObj.color}" stroke-width="3.5" />
+          <path d="M ${s2.routeX},${s2.routeY} Q 400,75 ${s3.routeX},${s3.routeY}" fill="none" stroke="${dayObj.color}" stroke-width="3.5" class="route-dash" />
+          <path d="M ${s3.routeX},${s3.routeY} Q 655,75 ${s5.routeX},${s5.routeY}" fill="none" stroke="${dayObj.color}" stroke-width="3.5" class="route-dash" />
+          <path d="M ${s2.routeX},${s2.routeY} Q 400,185 ${s4.routeX},${s4.routeY}" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 5" />
+          <path d="M ${s4.routeX},${s4.routeY} Q 655,185 ${s5.routeX},${s5.routeY}" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 5" />
+          <text x="520" y="34" text-anchor="middle" fill="#38bdf8" font-size="11" font-weight="700">▲ 方案 A：豐洲藍瓶咖啡・東京灣（推薦）</text>
+          <text x="520" y="232" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="600">▼ 方案 B：谷中銀座・根津千駄木（彈性備案）</text>
+        `;
+      } else {
+        for (let i = 0; i < stops.length - 1; i++) {
+          const curr = stops[i];
+          const next = stops[i + 1];
+          const midX = (curr.routeX + next.routeX) / 2;
+          linesHtml += `
+            <line x1="${curr.routeX}" y1="${curr.routeY}" x2="${next.routeX}" y2="${next.routeY}" stroke="${dayObj.color}" stroke-width="3.5" stroke-opacity="0.85" class="route-dash" />
+            <g transform="translate(${midX}, ${curr.routeY - 12})">
+              <rect x="-26" y="-9" width="52" height="16" rx="5" fill="#0f172a" stroke="rgba(148,163,184,0.3)" stroke-width="1" />
+              <text y="2" text-anchor="middle" fill="#94a3b8" font-size="9.5" font-weight="600">移動 →</text>
+            </g>
+          `;
+        }
+      }
+
+      const nodesHtml = stops
+        .map((s) => {
+          const isSelected = activeStopId === s.id;
+          const cleanName = s.title.replace(/【.*?】/g, "").split("（")[0].trim();
+          const labelTitle = cleanName.length > 11 ? cleanName.slice(0, 11) + "…" : cleanName;
+          const labelYOffset = dayObj.day === 1 && s.step === 4 ? 32 : -26;
+
+          return `
+            <g
+              class="cursor-pointer"
+              transform="translate(${s.routeX}, ${s.routeY})"
+              onclick="selectDayStop('${s.id}', true)"
+            >
+              ${
+                isSelected
+                  ? `<circle r="22" fill="${dayObj.color}" fill-opacity="0.32" class="pin-pulse"></circle>`
+                  : ""
+              }
+              <circle
+                r="${isSelected ? 18 : 15}"
+                fill="${isSelected ? dayObj.color : "#0f172a"}"
+                stroke="${dayObj.color}"
+                stroke-width="3"
+              />
+              <text
+                y="4.5"
+                text-anchor="middle"
+                fill="${isSelected ? "#060c18" : "#ffffff"}"
+                font-size="13"
+                font-weight="900"
+              >${s.step}</text>
+
+              <!-- 節點標題與時間 -->
+              <g transform="translate(0, ${labelYOffset})">
+                <text
+                  y="-6"
+                  text-anchor="middle"
+                  fill="${isSelected ? dayObj.color : "#f8fafc"}"
+                  font-size="11.5"
+                  font-weight="700"
+                >${labelTitle}</text>
+                <text
+                  y="9"
+                  text-anchor="middle"
+                  fill="#94a3b8"
+                  font-size="10"
+                  font-family="monospace"
+                >${s.time.split(" - ")[0]}</text>
+              </g>
+            </g>
+          `;
+        })
+        .join("");
+
+      svg.innerHTML = `
+        <defs>
+          <pattern id="dayGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+            <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(148,163,184,0.06)" stroke-width="1" />
+          </pattern>
+        </defs>
+        <rect width="960" height="250" fill="url(#dayGrid)" />
+        ${linesHtml}
+        ${nodesHtml}
+      `;
+    }
+
+    /**
+     * 渲染當日所有站點詳細卡片
+     */
+    function renderDayStopCards(dayObj) {
+      const container = document.getElementById("dayStopsContainer");
+      container.innerHTML = dayObj.stops
+        .map((s) => {
+          const isSelected = activeStopId === s.id;
+          return `
+            <article
+              id="card-${s.id}"
+              onclick="selectDayStop('${s.id}', false)"
+              class="stop-card glass-panel rounded-2xl p-4 sm:p-5 cursor-pointer ${isSelected ? "active" : ""}"
+              style="--active-color: ${dayObj.color};"
+            >
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                <div class="flex items-start gap-3.5">
+                  <div
+                    class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center text-sm font-black text-slate-950 shadow-md mt-0.5"
+                    style="background-color: ${dayObj.color};"
+                  >
+                    ${s.step}
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                      <span class="text-xs sm:text-sm font-mono font-bold" style="color: ${dayObj.color};">${s.time}</span>
+                      <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-800/90 text-slate-300 border border-slate-700">
+                        ${s.tag}
+                      </span>
+                    </div>
+                    <h4 class="text-base sm:text-lg font-extrabold text-white mt-1">${s.title}</h4>
+                    <div class="inline-flex items-center gap-1.5 mt-1.5 px-2.5 py-1 rounded-lg bg-slate-900/90 border border-slate-800 text-xs text-sky-300 font-medium">
+                      <span>🚃</span>
+                      <span>${s.transport}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <a
+                  href="${s.mapUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onclick="event.stopPropagation()"
+                  class="self-start shrink-0 inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-800/90 hover:bg-slate-700 text-sky-300 border border-slate-700 transition"
+                >
+                  <span>Google 地圖</span>
+                  <span>↗</span>
+                </a>
+              </div>
+
+              <p class="text-xs sm:text-sm text-slate-300 mt-3 sm:pl-12 leading-relaxed">
+                ${s.desc}
+              </p>
+
+              ${
+                showTips && s.tip
+                  ? `
+                  <div class="mt-3 sm:ml-12 p-3 rounded-xl bg-amber-500/10 border border-amber-500/25 text-xs sm:text-[13px] text-amber-200/95 leading-relaxed">
+                    <span class="font-bold text-amber-400">★ 導遊建議：</span>${s.tip}
+                  </div>
+                `
+                  : ""
+              }
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function selectDayStop(stopId, shouldScrollToCard) {
+      activeStopId = stopId;
+      const dayObj = ITINERARY_DATA.find((d) => d.day === currentTab);
+      if (!dayObj) return;
+
+      renderDayRouteSvg(dayObj);
+      renderDayStopCards(dayObj);
+
+      if (shouldScrollToCard) {
+        const cardEl = document.getElementById(`card-${stopId}`);
+        if (cardEl) {
+          cardEl.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      }
+    }
+
+    function findStopById(stopId) {
+      for (const dayObj of ITINERARY_DATA) {
+        const stop = dayObj.stops.find((s) => s.id === stopId);
+        if (stop) return { dayObj, stop };
+      }
+      return null;
+    }
+
+    /**
+     * 建立專供 PDF 列印的完整 6 天手冊 DOM
+     */
+    function buildPrintVersion() {
+      const container = document.getElementById("printContentBody");
+      container.innerHTML = ITINERARY_DATA.map(
+        (d) => `
+        <div class="border border-slate-300 rounded-xl p-4 space-y-2.5">
+          <div class="border-b border-slate-200 pb-2">
+            <div class="text-xs font-bold text-slate-500">DAY ${d.day}｜${d.dateText}｜${d.area}</div>
+            <h2 class="text-lg font-bold text-slate-900">${d.title}</h2>
+            <p class="text-xs text-slate-600">${d.subtitle}</p>
+          </div>
+          <div class="space-y-2">
+            ${d.stops
+              .map(
+                (s) => `
+              <div class="pl-3 border-l-2 border-slate-400">
+                <div class="text-xs font-bold text-slate-800">[${s.step}] ${s.time} ｜ ${s.title}</div>
+                <div class="text-[11px] text-slate-600">交通：${s.transport}</div>
+                <p class="text-xs text-slate-700 mt-0.5">${s.desc}</p>
+                ${s.tip ? `<p class="text-[11px] text-slate-600 mt-0.5">★ 導遊建議：${s.tip}</p>` : ""}
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </div>
+      `
+      ).join("");
+    }
+  </script>
+</body>
+</html>
